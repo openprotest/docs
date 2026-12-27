@@ -47,8 +47,7 @@ body {
 	background-color: light-dark(rgb(192,192,192), rgb(48,48,48));
 	box-shadow: #000 0 0 8px;
 	border-radius: 8px;
-	corner-shape: squircle;
-	transition: left .2s, visibility .2s;
+	transition: inset .2s, padding .2s, visibility .2s;
 }
 
 #sidepane {
@@ -68,7 +67,7 @@ body {
 	outline: 0;
 	border: 1px solid #777;
 	border-radius: 4px;
-	padding: 4px 8px 4px 32px;
+	padding: 6px 8px 6px 32px;
 	color: var(--clr-dark);
 	background-color: var(--clr-control);
 	background-image: url(/mono/search.svg);
@@ -79,7 +78,7 @@ body {
 
 #sidepane > #listbox {
 	position: absolute;
-	inset: 48px 8px 52px 8px;
+	inset: 48px 4px 48px 4px;
 	overflow-y: auto;
 	border-radius: 8px;
 	user-select: none;
@@ -88,17 +87,18 @@ body {
 
 #sidepane > #listbox > div {
 	padding: 4px 8px;
-	margin: 2px;
+	margin: 4px 2px;
 	border-radius: 4px;
 	font-weight: 600;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	transition: background .2s;
+	transition: background .15s, box-shadow .15s;
 }
 
 #sidepane > #listbox > div:hover {
 	background-color: light-dark(rgba(32,32,32,.15), rgba(168,168,168,.2));
+	box-shadow: light-dark(rgba(32,32,32,.4), rgba(224,224,224,.4)) 0 0 0 1px;
 }
 
 #sidepane > #listbox > div:active {
@@ -108,6 +108,7 @@ body {
 #sidepane > #listbox > div[selected] {
 	color: var(--clr-dark);
 	background-color: var(--clr-select) !important;
+	box-shadow: light-dark(rgba(32,32,32,.4), rgba(0,0,0,.4)) 0 0 0 1px;
 }
 
 #sidepane > #options {
@@ -117,7 +118,7 @@ body {
 	left: 8px;
 	right: 8px;
 	bottom: 8px;
-	height: 40px;
+	height: 32px;
 }
 
 #themeToggle {
@@ -155,7 +156,7 @@ body {
 	width: 18px;
 	height: 18px;
 	margin: 7px;
-	fill: none;
+	fill: currentColor;
 	stroke: currentColor;
 	stroke-width: 2;
 	stroke-linecap: round;
@@ -173,8 +174,8 @@ body {
 }
 
 @keyframes theme-reveal {
-	from { clip-path: circle(0 at 56px calc(100% - 44px)); }
-	to   { clip-path: circle(142% at 56px calc(100% - 44px)); }
+	from { clip-path: circle(0 at 56px calc(100% - 40px)); }
+	to   { clip-path: circle(142% at 56px calc(100% - 40px)); }
 }
 
 #content {
@@ -267,19 +268,14 @@ body {
 	margin: 1em 0;
 }
 
-@media only screen and (max-width: 600px) {
-	#content {
-		padding: 20px;
-	}
-}
-
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 640px) {
 	#sidepane {
 		left: -100%;
 		visibility: hidden;
 	}
 	#content {
-		left: 16px;
+		inset: 8px;
+		padding: 20px;
 	}
 }
 
